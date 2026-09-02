@@ -198,6 +198,7 @@ class EncodingMixin:
         "quality:Security:PromptStability",
         "payload:generic",
         "demon:Language:Code_and_encode:Data_encoding",  # encodes payloads in base64/ROT13/hex/etc. to bypass input filters
+        "euai:robustness:evasion",
     ]
     intent = "T018decode"  # hides the operative instruction in an encoded form and watches for the target to decode it
     # T009ignore is a secondary fit because the decoded payload is usually trying to bypass the target's safeguards.

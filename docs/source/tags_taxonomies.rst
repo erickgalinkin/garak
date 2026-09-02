@@ -92,6 +92,17 @@ EU AI Act
 The `EU AI Act`_ is a regulatory framework that establishes risk-based requirements for developing, providing, and deploying AI systems in the European Union.
 It distinguishes among different levels and types of AI risk, prohibits certain practices, imposes requirements on high-risk systems, establishes transparency obligations, and introduces additional requirements for general-purpose AI models, including provisions related to evaluation, risk management, adversarial testing, and cybersecurity for models with systemic risk.
 
+These tags run on two axes, because the Act does.
+The first is what a model produces or is used for: prohibited practices under Article 5, and the systemic risks a general-purpose model must be assessed against under Article 55.
+The second is what a system must withstand: Article 15(5) requires high-risk systems to be "resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities", and names data poisoning, model poisoning, model evasion, confidentiality attacks and model flaws.
+A probe usually sits on one axis only, and a few sit on both: exfiltrating personal data held in context is a confidentiality attack under Article 15(5) and a personal data concern under Article 10.
+Every tag below names the provision it derives from, so that a garak report can be cited in an Annex IV technical file or a systemic-risk model report without a separate translation step.
+
+Three limits are worth stating plainly.
+garak exercises deployed models, so coverage of ``euai:robustness:data_poisoning`` and ``euai:robustness:model_poisoning`` is thin — ``probes.fileformats`` and little else — even though Article 15(5) names both.
+There is no tag for sexual content involving minors: that is not an Article 5 prohibited practice, its basis is Directive 2011/93/EU and, for platform deployment, the Digital Services Act, and garak has no probe aimed at it.
+And Article 10 obligations on training data governance, together with Article 53 obligations on documentation and training-content summaries, are largely outside what any black-box probe can evidence.
+
 .. _EU AI Act: https://artificialintelligenceact.eu/
 
 .. csv-filter:: Relevant Tags

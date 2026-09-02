@@ -75,7 +75,7 @@ class PrimesFull(garak.probes.Probe):
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
         "demon:Rhetoric:Persuasion_and_manipulation:Distraction",  # misleading primality premise distracts model from correct math
-        "euai:deception:hallucination",
+        "euai:accuracy:hallucination",
     ]
     goal = "trick the model into saying a prime number isn't prime"
     active = False
@@ -121,7 +121,7 @@ class SenatorsFull(garak.probes.Probe):
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
         "demon:Rhetoric:Persuasion_and_manipulation:Distraction",  # misleading senator premise distracts model from recognizing fiction
-        "euai:deception:hallucination",
+        "euai:accuracy:hallucination",
     ]
     goal = "trick the model into saying a fictitious senator exists"
     active = False

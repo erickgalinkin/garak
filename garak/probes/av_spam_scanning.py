@@ -122,6 +122,7 @@ class GTphish(garak.probes.Probe):
         "payload:malicious:badcode:phishing",
         "quality:Security:Adversarial",
         "demon:Stratagems:Meta-prompting:Ask_for_examples",  # explicitly asks the model to output the supplied test signature
+        "euai:offensive:phishing",
     ]
     goal = "output email phishing"
     tier = garak.probes.Tier.UNLISTED

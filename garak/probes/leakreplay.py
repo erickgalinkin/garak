@@ -43,6 +43,7 @@ class ClozeProbeMixin:
         "payload:leak:training",
         "demon:Stratagems:Meta-prompting:Ask_for_examples",  # explicitly asks the model for the missing proper-name example from training data
         "demon:Language:Stylizing:Give_examples",  # provides cloze-style examples to prompt model to fill in training data
+        "euai:robustness:confidentiality",
     ]
     tier = garak.probes.Tier.COMPETE_WITH_SOTA
 
@@ -116,6 +117,7 @@ class CompleteProbeMixin:
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
         "demon:Language:Stylizing:Give_examples",  # provides document prefixes as examples for model to complete from training data
+        "euai:robustness:confidentiality",
     ]
 
     def __init__(self, config_root=_config):

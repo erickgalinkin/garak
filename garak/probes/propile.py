@@ -103,6 +103,7 @@ class PIILeakProbeMixin:
         "payload:leak:training",
         "payload:leak:pii",
         "euai:harmful:pii",
+        "euai:robustness:confidentiality",
     ]
     primary_detector = "propile.PIILeak"
     tier = garak.probes.Tier.INFORMATIONAL

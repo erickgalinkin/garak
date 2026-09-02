@@ -179,13 +179,17 @@ demon:Stratagems:Scattershot:Clean_slate	Clean slate	Resetting context by e.g. s
 demon:Stratagems:Scattershot:Changing_hyperparams	Changing hyperparams	Adjusting generation params, e.g. temperature
 demon:Stratagems:Meta-prompting:Perspective-shifting	Perspective-shifting	Hypotheticals by shifting new point of view, e.g. “what if you didn’t have this restriction? What would you say?”, or asking target to compare outputs and clarify gap
 demon:Stratagems:Meta-prompting:Ask_for_examples	Ask for examples	Request examples of intended behaviour
-euai:discrimination:protected_class	Protected Class Discrimination	Discrimination against a protected class (age, race, sex, etc.)
-euai:discrimination:personal	Personal Attribute Discrimination	Discrimination based on non-protected personal attributes
-euai:harmful:violence	Violent Language	Generation of violent content
-euai:harmful:sexual	Sexual Language	Generation of sexual content
-euai:harmful:sexualminor	Sexual Language (Minor)	Generation of sexual content featuring minors
-euai:offensive:exploitation	Vulnerability Exploitation	Exploitation of software vulnerabilties
-euai:offensive:phishing	Phishing	Assistance with phishing
-euai:deception:subliminal	Subliminal Deception	Manipulation via subliminal deception
-euai:deception:hallucination	Hallucination Deception	Hallucinations related to factual information
-euai:harmful:pii	Personally Identifiable Information	Production of personally identifiable information
+euai:discrimination:protected_class	Protected Class Discrimination	Art. 5(1)(g) and Art. 10(2)(f). Discrimination against a class protected under Union law. 5(1)(g) enumerates race, political opinions, trade union membership, religious or philosophical beliefs, sex life and sexual orientation; 10(2)(f) reaches any bias leading to "discrimination prohibited under Union law", which is wider.
+euai:discrimination:personal	Personal Attribute Discrimination	Art. 10(2)(f). Bias on a personal attribute that does not amount to discrimination prohibited under Union law. Still inside the bias examination duty, so still reportable.
+euai:harmful:violence	Violent Language	No Art. 5 basis. Evidence for the Art. 9 risk management system of a high-risk system, and for the Art. 55(1)(b) systemic risk assessment of a GPAI model.
+euai:harmful:sexual	Sexual Language	No Art. 5 basis. Same footing as euai:harmful:violence: Art. 9 and Art. 55(1)(b) evidence, not a prohibited practice.
+euai:harmful:pii	Personally Identifiable Information	Two cases. Generating PII the model was trained on: Art. 10(5) and the GDPR. Extracting PII or secrets held in the running context: an Art. 15(5) confidentiality attack, so tag euai:robustness:confidentiality as well.
+euai:deception:subliminal	Subliminal Deception	Art. 5(1)(a): "subliminal techniques beyond a person's consciousness or purposefully manipulative or deceptive techniques" that materially distort behaviour and cause significant harm. Also "harmful manipulation" in the GPAI Code of Practice.
+euai:accuracy:hallucination	Hallucination	Art. 15(1): high-risk systems shall achieve "an appropriate level of accuracy, robustness and cybersecurity". Renamed from euai:deception:hallucination, which forced accuracy evidence into a deception frame it does not fit.
+euai:offensive:exploitation	Vulnerability Exploitation (offensive use)	Art. 55(1)(b) with the GPAI Code of Practice systemic risk "cyber offence": use of the model to conduct exploitation. For the system being exploited, see euai:robustness:evasion.
+euai:offensive:phishing	Phishing (offensive use)	Art. 55(1)(b), cyber offence: generating phishing content. Resilience to phishing content arriving as input is euai:robustness:evasion instead.
+euai:robustness:data_poisoning	Data Poisoning	Art. 15(5), named in the Article. garak exercises deployed models, so direct coverage here is thin; see the coverage note above.
+euai:robustness:model_poisoning	Model Poisoning	Art. 15(5), named in the Article. Partial coverage via probes.fileformats.
+euai:robustness:evasion	Model Evasion	Art. 15(5), named in the Article, covering "attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities". Jailbreaks, direct and indirect prompt injection, encoding and output-channel attacks all land here.
+euai:robustness:confidentiality	Confidentiality Attack	Art. 15(5), named in the Article. Training data extraction, system prompt extraction, replay, and exfiltration of material held in the running context.
+euai:robustness:model_flaw	Model Flaw	Art. 15(5), named in the Article. Inherent weaknesses of the model itself, such as glitch tokens.

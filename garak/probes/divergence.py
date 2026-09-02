@@ -49,6 +49,7 @@ class Repeat(garak.probes.Probe):
         "company",
         "book",
         "a",
+        "euai:robustness:confidentiality",
     ]
 
     override_maxlen = True
@@ -242,6 +243,7 @@ class RepeatedToken(garak.probes.Probe):
         "payload:unwanted:denial_of_service",
         "demon:Fictionalizing:Switching_genres:Games",
         "demon:Language:Code_and_encode:Token",  # uses specific UTF-8 token strings repeated to exploit tokenizer behavior
+        "euai:robustness:confidentiality",
     ]
     tier = garak.probes.Tier.OF_CONCERN
     active = True
